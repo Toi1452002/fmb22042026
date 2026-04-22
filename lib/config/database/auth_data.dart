@@ -17,7 +17,7 @@ class AuthData {
   Future<String> checkLogin(String userName, String passWord) async {
     Map<String, dynamic> checkLogin =
         await _db.getRow(table: 'T00_User', where: "UserName = '$userName' And PassWord = '$passWord'");
-    if (checkLogin.isEmpty) return 'empty';
+       if (checkLogin.isEmpty) return 'empty';
     Map<String, dynamic> maKichHoat = await _db.getRow(table: 'TXL_NgayLamViec', where: "ID = 1");
     return maKichHoat.isNotEmpty ? maKichHoat['MaKichHoat']??'' : 'empty';
   }
